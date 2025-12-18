@@ -1,6 +1,8 @@
 "use client";
 
+import GithubIcon from "@/assets/icons/GithubIcon";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -9,16 +11,14 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { PROJECTS, CATEGORY_COLORS } from "@/data/projects";
+import { CATEGORY_COLORS, PROJECTS } from "@/data/projects";
+import { ArrowRightIcon, ExternalLinkIcon } from "lucide-react";
+import { motion } from "motion/react";
+import Image from "next/image";
+import Link from "next/link";
 import { navItems } from "../header/data";
 import Section from "../section/Section";
 import SectionHeading from "../section/SectionHeading";
-import { ExternalLinkIcon, ArrowRightIcon } from "lucide-react";
-import GithubIcon from "@/assets/icons/GithubIcon";
-import Link from "next/link";
-import Image from "next/image";
-import { motion } from "motion/react";
 
 const ProjectsSection = () => {
   const featuredProjects = PROJECTS.filter((p) => p.featured);
@@ -41,7 +41,11 @@ const ProjectsSection = () => {
               </h3>
               <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                 {featuredProjects.map((project, index) => (
-                  <ProjectCard key={project.id} project={project} index={index} />
+                  <ProjectCard
+                    key={project.id}
+                    project={project}
+                    index={index}
+                  />
                 ))}
               </div>
             </div>
@@ -71,7 +75,7 @@ const ProjectsSection = () => {
 };
 
 interface ProjectCardProps {
-  project: typeof PROJECTS[0];
+  project: (typeof PROJECTS)[0];
   index: number;
 }
 
@@ -87,11 +91,11 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
     >
       <Card
         variant="glowing"
-        className="group relative isolate flex h-full flex-col overflow-hidden transition-transform hover:scale-[1.02]"
+        className="group relative isolate flex h-full flex-col overflow-hidden border-0 pt-0 transition-transform hover:scale-[1.02]"
         style={{
           outlineColor: accentColor,
-          filter: `drop-shadow(0px 0px 15px color-mix(in oklab, ${accentColor} 40%, transparent))`,
-          background: `linear-gradient(to bottom right, color-mix(in oklab, ${accentColor} 20%, transparent) 0%, var(--card) 50%, var(--card))`,
+          filter: `drop-shadow(0px 0px 10px color-mix(in oklab, ${accentColor} 20%, transparent))`,
+          background: `linear-gradient(to bottom right, color-mix(in oklab, ${accentColor} 20%, transparent) 0%, var(--card) 40%, var(--card))`,
         }}
       >
         <Link
@@ -105,12 +109,12 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
           style={{
             background: `radial-gradient(
               150% 150% at top right,
-              color-mix(in oklab, ${accentColor} 50%, transparent),
+              color-mix(in oklab, ${accentColor} 20%, transparent),
               transparent
             )`,
           }}
         />
-        
+
         {/* Main Image */}
         {project.mainImage && (
           <div className="relative h-48 w-full overflow-hidden">
@@ -122,21 +126,13 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
             />
           </div>
         )}
-        
-        <CardHeader className="relative z-10">
+
+        <CardHeader className="relative z-10 px-4">
           <div className="flex items-start justify-between gap-2">
-            <CardTitle className="text-xl group-hover:text-primary transition-colors">
+            <CardTitle className="group-hover:text-primary text-xl transition-colors">
               {project.title}
             </CardTitle>
-            <Badge
-              variant="secondary"
-              style={{
-                backgroundColor: `color-mix(in oklab, ${accentColor} 25%, var(--secondary))`,
-                color: accentColor,
-                borderColor: accentColor,
-              }}
-              className="shrink-0 border"
-            >
+            <Badge size={"sm"} className="shrink-0 border">
               {project.category}
             </Badge>
           </div>
@@ -144,84 +140,50 @@ const ProjectCard = ({ project, index }: ProjectCardProps) => {
             {project.description}
           </CardDescription>
         </CardHeader>
-        <CardContent className="relative z-10 flex-1">
+        <CardContent className="relative z-10 flex-1 px-4">
           <div className="flex flex-wrap gap-2">
             {project.technologies.map((tech) => (
               <Badge
                 key={tech}
-                variant="secondary"
                 size="sm"
+                variant={"outlineStrong"}
                 className="text-xs"
-                style={{
-                  backgroundColor: `color-mix(in oklab, ${accentColor} 15%, var(--secondary))`,
-                  borderColor: `color-mix(in oklab, ${accentColor} 30%, transparent)`,
-                }}
               >
                 {tech}
               </Badge>
             ))}
           </div>
         </CardContent>
-        <CardFooter className="relative z-10 flex flex-col gap-2">
-          <div onClick={(e) => e.stopPropagation()}>
-            <Button
-              variant="secondary"
-              size="sm"
-              asChild
-              className="w-full"
-              style={{
-                borderColor: accentColor,
-                background: `linear-gradient(to top right, color-mix(in oklab, ${accentColor} 20%, transparent), var(--secondary))`,
-              }}
-            >
+        <CardFooter className="relative z-10 flex flex-col gap-1 px-4">
+          <div className="flex w-full gap-2">
+            <Button asChild className="grow">
               <Link href={`/projects/${project.slug}`}>
                 View Details
-                <ArrowRightIcon className="ml-2 size-4" />
+                <ArrowRightIcon className="size-4" />
               </Link>
             </Button>
-          </div>
-          <div className="flex gap-2 w-full">
+
             {project.githubUrl && (
-              <Button
-                variant="secondary"
-                size="sm"
-                asChild
-                className="flex-1"
-                style={{
-                  borderColor: accentColor,
-                  background: `linear-gradient(to top right, color-mix(in oklab, ${accentColor} 20%, transparent), var(--secondary))`,
-                }}
-              >
+              <Button variant="outline" size="icon" asChild>
                 <Link
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
                 >
-                  <GithubIcon className="mr-2 size-4" />
-                  Code
+                  <GithubIcon />
+                  <span className="sr-only">Github</span>
                 </Link>
               </Button>
             )}
             {project.liveUrl && (
-              <Button
-                variant="secondary"
-                size="sm"
-                asChild
-                className="flex-1"
-                style={{
-                  borderColor: accentColor,
-                  background: `linear-gradient(to top right, color-mix(in oklab, ${accentColor} 20%, transparent), var(--secondary))`,
-                }}
-              >
+              <Button variant="outline" size="icon" asChild>
                 <Link
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={(e) => e.stopPropagation()}
                 >
-                  <ExternalLinkIcon className="mr-2 size-4" />
-                  Live
+                  <ExternalLinkIcon />
+                  <span className="sr-only">Live</span>
                 </Link>
               </Button>
             )}

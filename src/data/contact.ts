@@ -45,6 +45,6 @@ export const CONTACT_ITEMS: ContactItem[] = [
     icon: GithubIcon,
     label: "GitHub",
     href: "https://github.com/Hadyosman1",
-    color: "#808080", // GitHub's dark gray
+    color: "#A3A3A3",
   },
 ];

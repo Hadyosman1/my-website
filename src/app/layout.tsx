@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { Cairo, Montserrat } from "next/font/google";
 
 import "./globals.css";
+import { Toaster } from "@/components/ui/sonner";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat-sans",
@@ -36,6 +37,7 @@ export default function RootLayout({
       >
         <ThemeProvider>
           {children}
+          <Toaster richColors duration={5000} position="top-center" />
           <FloatedContactBar />
         </ThemeProvider>
       </body>

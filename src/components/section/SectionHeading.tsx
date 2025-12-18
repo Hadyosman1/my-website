@@ -22,7 +22,7 @@ const SectionHeading = ({ icon, title, className, iconClassName }: Props) => {
       {icon && (
         <div
           className={cn(
-            "bg-primary/15 text-primary outline-primary grid size-9 place-content-center rounded-md p-2 shadow-md outline-2 md:size-11 [&_svg]:size-5 md:[&_svg]:size-7",
+            "bg-primary/15 text-primary outline-primary grid size-9 place-content-center rounded-md p-2 shadow-md outline-2 [&_svg]:size-5",
             iconClassName,
           )}
         >

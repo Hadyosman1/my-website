@@ -9,7 +9,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { TESTIMONIALS, TESTIMONIAL_COLORS } from "@/data/testimonials";
-import { MapPin, StarIcon } from "lucide-react";
+import { MapPin, ShieldCheckIcon, StarIcon } from "lucide-react";
 import Image from "next/image";
 import { navItems } from "../header/data";
 import Section from "../section/Section";
@@ -81,7 +81,7 @@ const TestimonialCard = ({ testimonial, index }: TestimonialCardProps) => {
       style={{
         outlineColor: accentColor,
         filter: `drop-shadow(0px 0px 15px color-mix(in oklab, ${accentColor} 25%, transparent))`,
-        background: `linear-gradient(to bottom right, color-mix(in oklab, ${accentColor} 20%, transparent) 0%, var(--card) 50%, var(--card))`,
+        background: `linear-gradient(to bottom right, color-mix(in oklab, ${accentColor} 10%, transparent) 0%, var(--card) 15%, var(--card))`,
       }}
     >
       {/* Gradient overlay - top-left */}
@@ -105,11 +105,11 @@ const TestimonialCard = ({ testimonial, index }: TestimonialCardProps) => {
             color: accentColor,
           }}
         >
-          <MapPin className="size-4" />
+          <MapPin className="size-4 stroke-3" />
           {testimonial.country}
         </div>
       )}
-      <CardHeader className="pt-4">
+      <CardHeader className="pt-5">
         <div className="flex items-start justify-between gap-4">
           <div className="flex flex-1 items-center gap-2">
             <div className="size-[64px] shrink-0 overflow-hidden rounded-full shadow-lg">
@@ -120,11 +120,11 @@ const TestimonialCard = ({ testimonial, index }: TestimonialCardProps) => {
                 height={64}
               />
             </div>
-            <div className="flex flex-col gap-1">
+            <div className="flex grow flex-col gap-1">
               <h4 className="text-card-foreground line-clamp-1 text-base font-semibold md:text-lg">
                 {testimonial.name}
               </h4>
-              <div className="flex gap-1">
+              <div className="flex items-start gap-0.25">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <StarIcon
                     key={i}
@@ -143,6 +143,11 @@ const TestimonialCard = ({ testimonial, index }: TestimonialCardProps) => {
                     }
                   />
                 ))}
+
+                <div className="ms-auto flex items-center gap-0.5 rounded-full border-2 border-current bg-green-500/20 px-1 py-0.5 text-xs font-semibold text-green-600">
+                  <ShieldCheckIcon className="size-4 stroke-3" />
+                  <small>Verified</small>
+                </div>
               </div>
             </div>
           </div>

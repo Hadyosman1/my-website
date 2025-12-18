@@ -222,3 +222,4 @@ const ProjectDetails = ({ project }: Props) => {
 
 export default ProjectDetails;
 
+
